@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Voice Chatbot</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .chat-container{
+            width:500px;
+            background:white;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+            padding:20px;
+        }
+
+        .messages{
+            height:350px;
+            overflow-y:auto;
+            border:1px solid #ddd;
+            padding:10px;
+            margin-bottom:10px;
+        }
+
+        .user{
+            text-align:right;
+            color:blue;
+            margin:5px;
+        }
+
+        .bot{
+            text-align:left;
+            color:green;
+            margin:5px;
+        }
+
+        input{
+            width:75%;
+            padding:10px;
+        }
+
+        button{
+            padding:10px;
+            background:#007bff;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<h2>AI Chatbot</h2>
+
+<div class="messages" id="messages"></div>
+
+<input id="messageInput" placeholder="Ask something..." />
+<button onclick="sendMessage()">Send</button>
+
+</div>
+
+<script>
+
+async function sendMessage(){
+
+    const input = document.getElementById("messageInput")
+    const message = input.value
+
+    if(!message) return
+
+    const messages = document.getElementById("messages")
+
+    messages.innerHTML += `<div class="user">You: ${message}</div>`
+
+    input.value=""
+
+    const response = await fetch("http://127.0.0.1:8000/chat",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body: JSON.stringify({
+            message: message
+        })
+    })
+
+    const data = await response.json()
+
+    messages.innerHTML += `<div class="bot">AI: ${data.response}</div>`
+
+    messages.scrollTop = messages.scrollHeight
+}
+
+</script>
+
+</body>
+</html>
